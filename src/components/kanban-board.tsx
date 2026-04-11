@@ -41,7 +41,11 @@ export function KanbanBoard({ initialTasks, userEmail }: KanbanBoardProps) {
             ))}
           </div>
           <DragOverlay>
-            {activeTask && <div className="rotate-3 shadow-2xl"><TaskCard task={activeTask} isDragging /></div>}
+            {activeTask && (
+              <div style={{ transform: "rotate(3deg)" }}>
+                <TaskCard task={activeTask} isDragging />
+              </div>
+            )}
           </DragOverlay>
         </DndContext>
       </main>

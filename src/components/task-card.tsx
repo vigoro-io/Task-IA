@@ -10,11 +10,11 @@ const priorityLabel: Record<TaskPriority, string> = {
   urgent: "URGENTE",
 };
 
-const priorityClass: Record<TaskPriority, string> = {
-  low: "bg-green-500 text-white",
-  medium: "bg-amber-500 text-white",
-  high: "bg-orange-500 text-white",
-  urgent: "bg-red-600 text-white ring-2 ring-red-400 animate-pulse",
+const priorityColors: Record<TaskPriority, string> = {
+  low: "var(--priority-low)",
+  medium: "var(--priority-medium)",
+  high: "var(--priority-high)",
+  urgent: "var(--priority-urgent)",
 };
 
 interface TaskCardProps {
@@ -26,6 +26,8 @@ interface TaskCardProps {
 export function TaskCard({ task, showCheck = false, isDragging = false }: TaskCardProps) {
   const [isHovered, setIsHovered] = useState(false);
 
+  const isUrgent = task.priority === "urgent";
+
   return (
     <div
       className="p-5 flex flex-col gap-3"
@@ -33,10 +35,10 @@ export function TaskCard({ task, showCheck = false, isDragging = false }: TaskCa
         background: "var(--card)",
         borderRadius: "var(--radius-card)",
         border: "var(--card-border)",
-        boxShadow: isDragging || isHovered ? "var(--card-shadow-hover)" : "var(--card-shadow)",
-        transform: isHovered && !isDragging ? "translateY(-2px)" : "none",
+        boxShadow: isDragging ? "var(--card-shadow-drag)" : isHovered ? "var(--card-shadow-hover)" : "var(--card-shadow)",
+        transform: isDragging ? "scale(1.03)" : isHovered ? "translateY(-2px)" : "none",
         transition: "all 150ms ease",
-        opacity: isDragging ? 0.9 : 1,
+        opacity: isDragging ? 0.95 : 1,
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -56,12 +58,30 @@ export function TaskCard({ task, showCheck = false, isDragging = false }: TaskCa
           </svg>
         )}
       </div>
-      <p className="font-medium text-base leading-snug" style={{ color: "var(--foreground)" }}>
+      <p
+        style={{
+          color: "var(--foreground)",
+          fontWeight: 600,
+          fontSize: "14px",
+          lineHeight: 1.4
+        }}
+      >
         {task.title}
       </p>
       <span
-        className={`self-start px-3 py-1 text-xs font-bold tracking-wide ${priorityClass[task.priority]}`}
-        style={{ borderRadius: "var(--radius-badge)" }}
+        className={isUrgent ? "animate-pulse" : ""}
+        style={{
+          alignSelf: "flex-start",
+          padding: "4px 10px",
+          fontSize: "11px",
+          fontWeight: 700,
+          textTransform: "uppercase",
+          letterSpacing: "0.05em",
+          color: "white",
+          background: priorityColors[task.priority],
+          borderRadius: "var(--radius-badge)",
+          boxShadow: isUrgent ? `0 0 8px ${priorityColors[task.priority]}` : "none"
+        }}
       >
         {priorityLabel[task.priority]}
       </span>

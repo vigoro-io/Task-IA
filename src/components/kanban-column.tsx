@@ -17,13 +17,23 @@ export function KanbanColumn({ id, label, tasks }: KanbanColumnProps) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <h2 className="font-bold text-lg" style={{ color: "var(--foreground)" }}>{label}</h2>
+        <h2
+          style={{
+            color: "var(--foreground)",
+            fontWeight: 700,
+            fontSize: "16px"
+          }}
+        >
+          {label}
+        </h2>
         <span
-          className="text-xs font-bold px-2.5 py-0.5"
           style={{
             background: "var(--card)",
             color: "var(--muted)",
-            borderRadius: "var(--radius-badge)"
+            borderRadius: "var(--radius-badge)",
+            fontSize: "12px",
+            fontWeight: 600,
+            padding: "2px 10px"
           }}
         >
           {tasks.length}
@@ -32,12 +42,14 @@ export function KanbanColumn({ id, label, tasks }: KanbanColumnProps) {
 
       <div
         ref={setNodeRef}
-        className="flex flex-col gap-3 min-h-96 p-4 transition-colors duration-200"
+        className="flex flex-col gap-3 min-h-96 p-4 transition-all duration-200"
         style={{
           borderRadius: "var(--radius-column)",
-          border: isOver ? "2px solid var(--accent)" : "none",
+          border: isOver ? "2px solid var(--accent)" : "1px solid transparent",
           background: isOver ? "var(--accent)" : "var(--column)",
-          opacity: isOver ? 0.9 : 1
+          backdropFilter: "var(--column-backdrop)",
+          WebkitBackdropFilter: "var(--column-backdrop)",
+          opacity: isOver ? 0.85 : 1
         }}
       >
         <SortableContext
@@ -54,7 +66,14 @@ export function KanbanColumn({ id, label, tasks }: KanbanColumnProps) {
         </SortableContext>
 
         {tasks.length === 0 && (
-          <p className="text-sm text-center my-auto" style={{ color: "var(--muted)" }}>
+          <p
+            className="text-center my-auto"
+            style={{
+              color: "var(--muted)",
+              fontSize: "13px",
+              opacity: 0.7
+            }}
+          >
             Suelta aquí
           </p>
         )}

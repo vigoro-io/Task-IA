@@ -19,17 +19,25 @@
   --card-border: 1px solid rgba(99,102,241,0.15);
   --card-shadow: 0 1px 3px rgba(99,102,241,0.08);
   --card-shadow-hover: 0 8px 24px rgba(99,102,241,0.15);
+  --card-shadow-drag: 0 12px 32px rgba(99,102,241,0.25);
   --header-shadow: 0 1px 8px rgba(99,102,241,0.08);
 
   --btn-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
   --btn-gradient-hover: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
   --btn-shadow: 0 4px 14px rgba(99,102,241,0.4);
+
+  --column-backdrop: none;
+
+  --priority-low: #10B981;
+  --priority-medium: #F59E0B;
+  --priority-high: #F97316;
+  --priority-urgent: #EF4444;
 }
 
 html.dark {
   --background: #0D0D14;
   --card: #16161F;
-  --column: #1C1C28;
+  --column: rgba(28, 28, 40, 0.8);
   --foreground: #F0EEFF;
   --muted: #8B8BA0;
   --accent: #818CF8;
@@ -39,22 +47,39 @@ html.dark {
   --card-border: 1px solid rgba(129,140,248,0.12);
   --card-shadow: 0 1px 3px rgba(0,0,0,0.4);
   --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.5);
+  --card-shadow-drag: 0 12px 32px rgba(0,0,0,0.6);
   --header-shadow: 0 1px 8px rgba(0,0,0,0.4);
 
-  --btn-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
-  --btn-gradient-hover: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
-  --btn-shadow: 0 4px 14px rgba(99,102,241,0.4);
+  --column-backdrop: blur(8px);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
 }
 
 @keyframes pulse {
