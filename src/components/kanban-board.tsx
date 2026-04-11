@@ -26,7 +26,7 @@ export function KanbanBoard({ initialTasks, userEmail }: KanbanBoardProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0f0f1a]">
+    <div className="min-h-screen" style={{ background: "var(--background)" }}>
       <KanbanHeader userEmail={userEmail} onTaskCreated={addTask} />
       <main className="max-w-6xl mx-auto px-6 py-8">
         <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>

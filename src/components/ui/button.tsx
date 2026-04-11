@@ -1,39 +1,43 @@
+"use client";
+
 import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-  {
-    variants: {
-      variant: {
-        default: "bg-green-500 text-white hover:bg-green-600",
-        secondary: "bg-white/10 text-white hover:bg-white/20",
-        ghost: "hover:bg-white/10 text-white/70 hover:text-white",
-      },
-      size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 px-3",
-        lg: "h-11 px-8",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-);
-
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {}
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: "default" | "secondary";
+}
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, ...props }, ref) => {
+  ({ className, variant = "default", style, ...props }, ref) => {
+    const [isHovered, setIsHovered] = useState(false);
+
+    const baseStyles: React.CSSProperties = {
+      borderRadius: "var(--radius-button)",
+      transition: "all 150ms ease",
+      ...style
+    };
+
+    if (variant === "default") {
+      baseStyles.background = isHovered ? "var(--btn-gradient-hover)" : "var(--btn-gradient)";
+      baseStyles.color = "white";
+      baseStyles.boxShadow = "var(--btn-shadow)";
+      baseStyles.transform = isHovered ? "translateY(-1px)" : "none";
+    } else {
+      baseStyles.background = "var(--column)";
+      baseStyles.color = "var(--foreground)";
+    }
+
     return (
       <button
-        className={cn(buttonVariants({ variant, size, className }))}
+        className={cn(
+          "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold h-10 px-4 py-2 disabled:pointer-events-none disabled:opacity-50",
+          className
+        )}
+        style={baseStyles}
         ref={ref}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         {...props}
       />
     );
@@ -41,4 +45,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = "Button";
 
-export { Button, buttonVariants };
+export { Button };

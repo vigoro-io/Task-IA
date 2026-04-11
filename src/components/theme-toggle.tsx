@@ -4,7 +4,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -13,19 +13,24 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button className="p-2 rounded-lg bg-white/10 w-9 h-9" aria-label="Toggle theme">
-        <span className="sr-only">Toggle theme</span>
-      </button>
+      <button
+        className="p-2 w-9 h-9"
+        style={{ background: "var(--column)", borderRadius: "var(--radius-button)" }}
+        aria-label="Toggle theme"
+      />
     );
   }
 
+  const isDark = resolvedTheme === "dark";
+
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="p-2 rounded-lg bg-white/10 dark:bg-white/10 bg-gray-200 hover:bg-gray-300 dark:hover:bg-white/20 transition-colors"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="p-2 transition-opacity hover:opacity-80"
+      style={{ background: "var(--column)", borderRadius: "var(--radius-button)" }}
       aria-label="Toggle theme"
     >
-      {theme === "dark" ? (
+      {isDark ? (
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="20"
@@ -36,7 +41,7 @@ export function ThemeToggle() {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="text-yellow-400"
+          style={{ color: "var(--accent)" }}
         >
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2" />
@@ -59,7 +64,7 @@ export function ThemeToggle() {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="text-gray-700"
+          style={{ color: "var(--accent)" }}
         >
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
         </svg>

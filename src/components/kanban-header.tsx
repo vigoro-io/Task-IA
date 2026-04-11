@@ -11,21 +11,30 @@ interface KanbanHeaderProps {
 
 export function KanbanHeader({ userEmail, onTaskCreated }: KanbanHeaderProps) {
   return (
-    <header className="border-b border-gray-200 dark:border-white/10 bg-white dark:bg-transparent px-6 py-4">
+    <header
+      className="px-6 py-4"
+      style={{
+        borderBottom: "1px solid var(--header-border)",
+        background: "var(--header)",
+        boxShadow: "var(--header-shadow)"
+      }}
+    >
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <rect x="2" y="2" width="11" height="11" rx="2.5" className="fill-gray-300 dark:fill-white/15" />
-            <rect x="15" y="2" width="11" height="11" rx="2.5" className="fill-gray-500 dark:fill-white/40" />
-            <rect x="2" y="15" width="11" height="11" rx="2.5" className="fill-gray-500 dark:fill-white/40" />
-            <rect x="15" y="15" width="11" height="11" rx="2.5" className="fill-gray-300 dark:fill-white/15" />
+            <rect x="2" y="2" width="11" height="11" rx="2.5" style={{ fill: "var(--accent)", opacity: 0.3 }} />
+            <rect x="15" y="2" width="11" height="11" rx="2.5" style={{ fill: "var(--accent)", opacity: 0.6 }} />
+            <rect x="2" y="15" width="11" height="11" rx="2.5" style={{ fill: "var(--accent)", opacity: 0.6 }} />
+            <rect x="15" y="15" width="11" height="11" rx="2.5" style={{ fill: "var(--accent)", opacity: 0.3 }} />
           </svg>
-          <span className="text-gray-900 dark:text-white font-semibold text-lg tracking-tight">TaskFlow AI</span>
+          <span className="font-semibold text-lg tracking-tight" style={{ color: "var(--foreground)" }}>
+            TaskFlow AI
+          </span>
         </div>
         <div className="flex items-center gap-4">
           <CreateTaskDialog onTaskCreated={onTaskCreated} />
           <ThemeToggle />
-          <span className="text-gray-500 dark:text-white/60 text-sm">{userEmail}</span>
+          <span className="text-sm" style={{ color: "var(--muted)" }}>{userEmail}</span>
         </div>
       </div>
     </header>

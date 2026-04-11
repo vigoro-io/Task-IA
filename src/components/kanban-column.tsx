@@ -16,22 +16,29 @@ export function KanbanColumn({ id, label, tasks }: KanbanColumnProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Column header */}
       <div className="flex items-center gap-2">
-        <h2 className="text-gray-900 dark:text-white font-bold text-lg">{label}</h2>
-        <span className="bg-gray-200 dark:bg-white/10 text-gray-600 dark:text-white/70 text-xs font-bold px-2.5 py-0.5 rounded-full border border-gray-300 dark:border-white/10">
+        <h2 className="font-bold text-lg" style={{ color: "var(--foreground)" }}>{label}</h2>
+        <span
+          className="text-xs font-bold px-2.5 py-0.5"
+          style={{
+            background: "var(--card)",
+            color: "var(--muted)",
+            borderRadius: "var(--radius-badge)"
+          }}
+        >
           {tasks.length}
         </span>
       </div>
 
-      {/* Drop zone */}
       <div
         ref={setNodeRef}
-        className={`flex flex-col gap-3 min-h-96 rounded-xl border p-4 transition-colors duration-200 ${
-          isOver
-            ? "border-blue-500/50 bg-blue-500/5"
-            : "border-gray-200 dark:border-white/10 bg-white dark:bg-white/5"
-        }`}
+        className="flex flex-col gap-3 min-h-96 p-4 transition-colors duration-200"
+        style={{
+          borderRadius: "var(--radius-column)",
+          border: isOver ? "2px solid var(--accent)" : "none",
+          background: isOver ? "var(--accent)" : "var(--column)",
+          opacity: isOver ? 0.9 : 1
+        }}
       >
         <SortableContext
           items={tasks.map((t) => t.id)}
@@ -47,7 +54,9 @@ export function KanbanColumn({ id, label, tasks }: KanbanColumnProps) {
         </SortableContext>
 
         {tasks.length === 0 && (
-          <p className="text-gray-300 dark:text-white/20 text-sm text-center my-auto">Suelta aquí</p>
+          <p className="text-sm text-center my-auto" style={{ color: "var(--muted)" }}>
+            Suelta aquí
+          </p>
         )}
       </div>
     </div>

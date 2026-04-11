@@ -1,18 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f9fafb;
-  --foreground: #171717;
+  --background: #F4F3FF;
+  --card: #FFFFFF;
+  --column: #EDEDF5;
+  --foreground: #0F0A1E;
+  --muted: #6B7280;
+  --accent: #6366F1;
+  --header: #FFFFFF;
+  --header-border: #E5E3FF;
+
+  --radius-card: 12px;
+  --radius-column: 16px;
+  --radius-badge: 999px;
+  --radius-button: 8px;
+  --radius-dialog: 16px;
+
+  --card-border: 1px solid rgba(99,102,241,0.15);
+  --card-shadow: 0 1px 3px rgba(99,102,241,0.08);
+  --card-shadow-hover: 0 8px 24px rgba(99,102,241,0.15);
+  --header-shadow: 0 1px 8px rgba(99,102,241,0.08);
+
+  --btn-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --btn-gradient-hover: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+  --btn-shadow: 0 4px 14px rgba(99,102,241,0.4);
 }
 
-.dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+html.dark {
+  --background: #0D0D14;
+  --card: #16161F;
+  --column: #1C1C28;
+  --foreground: #F0EEFF;
+  --muted: #8B8BA0;
+  --accent: #818CF8;
+  --header: #0D0D14;
+  --header-border: #2D2B45;
+
+  --card-border: 1px solid rgba(129,140,248,0.12);
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.5);
+  --header-shadow: 0 1px 8px rgba(0,0,0,0.4);
+
+  --btn-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --btn-gradient-hover: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+  --btn-shadow: 0 4px 14px rgba(99,102,241,0.4);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -24,12 +58,8 @@ body {
 }
 
 @keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
 
 .animate-pulse {
