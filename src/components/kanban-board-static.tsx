@@ -36,7 +36,7 @@ export function KanbanBoardStatic({ tasks, userEmail }: KanbanBoardStaticProps) 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {KANBAN_COLUMNS.map((col) => {
             const columnTasks = tasks.filter((t) => t.status === col.status);
-            const isCompleted = col.status === "completed";
+            const isCompleted = col.status === "done";
 
             return (
               <div

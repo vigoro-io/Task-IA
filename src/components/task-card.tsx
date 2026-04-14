@@ -7,14 +7,14 @@ const priorityLabel: Record<TaskPriority, string> = {
   low: "BAJA",
   medium: "MEDIA",
   high: "ALTA",
-  urgent: "URGENTE",
+  critical: "CRÍTICA",
 };
 
 const priorityColors: Record<TaskPriority, string> = {
   low: "var(--priority-low)",
   medium: "var(--priority-medium)",
   high: "var(--priority-high)",
-  urgent: "var(--priority-urgent)",
+  critical: "var(--priority-critical)",
 };
 
 interface TaskCardProps {
@@ -26,7 +26,7 @@ interface TaskCardProps {
 export function TaskCard({ task, showCheck = false, isDragging = false }: TaskCardProps) {
   const [isHovered, setIsHovered] = useState(false);
 
-  const isUrgent = task.priority === "urgent";
+  const isCritical = task.priority === "critical";
 
   return (
     <div
@@ -69,7 +69,7 @@ export function TaskCard({ task, showCheck = false, isDragging = false }: TaskCa
         {task.title}
       </p>
       <span
-        className={isUrgent ? "animate-pulse" : ""}
+        className={isCritical ? "animate-pulse" : ""}
         style={{
           alignSelf: "flex-start",
           padding: "4px 10px",
@@ -80,7 +80,7 @@ export function TaskCard({ task, showCheck = false, isDragging = false }: TaskCa
           color: "white",
           background: priorityColors[task.priority],
           borderRadius: "var(--radius-badge)",
-          boxShadow: isUrgent ? `0 0 8px ${priorityColors[task.priority]}` : "none"
+          boxShadow: isCritical ? `0 0 8px ${priorityColors[task.priority]}` : "none"
         }}
       >
         {priorityLabel[task.priority]}

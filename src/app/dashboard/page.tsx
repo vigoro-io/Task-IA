@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { KanbanBoard } from "@/components/kanban-board";
+import { TaskChat } from "@/components/chat/task-chat";
 import { Task } from "@/types/tasks";
 
 export default async function DashboardPage() {
@@ -25,9 +26,12 @@ export default async function DashboardPage() {
   }
 
   return (
-    <KanbanBoard
-      initialTasks={(tasks || []) as Task[]}
-      userEmail={user.email!}
-    />
+    <>
+      <KanbanBoard
+        initialTasks={(tasks || []) as Task[]}
+        userEmail={user.email!}
+      />
+      <TaskChat />
+    </>
   );
 }

@@ -13,9 +13,9 @@ export function useTasksByStatus(tasks: Task[]): TasksByStatus {
       (a.position ?? 0) - (b.position ?? 0);
 
     return {
-      todo: tasks.filter((t) => t.status === "pending").sort(byPosition),
+      todo: tasks.filter((t) => t.status === "todo").sort(byPosition),
       in_progress: tasks.filter((t) => t.status === "in_progress").sort(byPosition),
-      done: tasks.filter((t) => t.status === "completed").sort(byPosition),
+      done: tasks.filter((t) => t.status === "done").sort(byPosition),
     };
   }, [tasks]);
 }

@@ -45,7 +45,7 @@ export function CreateTaskDialog({ onTaskCreated }: CreateTaskDialogProps) {
       title,
       description: description || undefined,
       priority,
-      status: "pending",
+      status: "todo",
     });
 
     setIsSubmitting(false);
@@ -103,7 +103,7 @@ export function CreateTaskDialog({ onTaskCreated }: CreateTaskDialogProps) {
                 <SelectItem value="low">Baja</SelectItem>
                 <SelectItem value="medium">Media</SelectItem>
                 <SelectItem value="high">Alta</SelectItem>
-                <SelectItem value="urgent">Urgente</SelectItem>
+                <SelectItem value="critical">Crítica</SelectItem>
               </SelectContent>
             </Select>
           </div>

@@ -60,7 +60,7 @@ export function KanbanColumn({ id, label, tasks }: KanbanColumnProps) {
             <SortableTaskCard
               key={task.id}
               task={task}
-              showCheck={id === "completed"}
+              showCheck={id === "done"}
             />
           ))}
         </SortableContext>
